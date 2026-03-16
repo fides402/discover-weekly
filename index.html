@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Weekly - Spotify Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Main Content -->
+        <main class="main-view">
+            <!-- Header -->
+            <header class="playlist-header">
+                <div class="gradient-bg"></div>
+                <div class="header-content">
+                    <div class="playlist-type">Playlist pubblica</div>
+                    <h1 class="playlist-title">Discover Weekly</h1>
+                    <p class="playlist-description">La tua guida personalizzata verso gemme nascoste, chicche per
+                        intenditori, brani che amerai, aggiornata ogni lunedì...</p>
+                    <div class="playlist-meta">
+                        <img src="https://i.scdn.co/image/ab67616d0000b273b5d4374a23ae05bbc834f78d" alt="Spotify Logo"
+                            class="spotify-logo-small">
+                        <span>Realizzata per <strong>akabluesky</strong> • <span id="track-count">30</span> brani, <span
+                                id="total-duration">2 ore 11 min</span></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div class="main-actions">
+                    <button class="play-btn" id="generate-btn" title="Genera Discover Weekly">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="icon-btn album-btn" title="Salva in una playlist">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Spotify_logo_without_text.svg/2048px-Spotify_logo_without_text.svg.png"
+                            style="width:24px; filter: grayscale(100%);">
+                    </button>
+                    <button class="icon-btn" title="Casuale">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="icon-btn active" title="Salvata nella tua libreria">
+                        <i class="fas fa-check-circle" style="color: #1ed760;"></i>
+                    </button>
+                    <button class="icon-btn" title="Altre opzioni">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                </div>
+                <div class="secondary-actions">
+                    <button class="icon-btn" title="Cerca">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <span class="sort-dropdown">Ordinamento personalizzato <i class="fas fa-list"></i></span>
+                </div>
+            </div>
+
+            <!-- Tracklist -->
+            <div class="tracklist-container">
+                <div class="tracklist-header">
+                    <div class="col-index">#</div>
+                    <div class="col-title">Titolo</div>
+                    <div class="col-album">Album</div>
+                    <div class="col-date">Aggiunto il gi...</div>
+                    <div class="col-duration"><i class="far fa-clock"></i></div>
+                </div>
+                <div class="tracklist" id="tracklist-body">
+                    <!-- Tracks will be dynamically injected here -->
+                    <div class="loading-state" id="loading-state"
+                        style="display: none; padding: 2rem; text-align: center; color: #b3b3b3;">
+                        Generazione Discover Weekly in corso... (Analisi CSV & API)
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Player controls -->
+        <div class="now-playing-bar">
+            <div class="now-playing-left">
+                <img id="np-cover" src="https://i.scdn.co/image/ab67616d0000b273b5d4374a23ae05bbc834f78d"
+                    alt="Album Cover" style="display: none;">
+                <div class="np-info" style="display: none;">
+                    <div class="np-title" id="np-title">Titolo brano</div>
+                    <div class="np-artist" id="np-artist">Artista</div>
+                </div>
+                <button class="icon-btn np-save" id="np-save-btn" style="display: none;">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="now-playing-center">
+                <div class="player-controls">
+                    <button class="icon-btn"><i class="fas fa-random"></i></button>
+                    <button class="icon-btn"><i class="fas fa-step-backward"></i></button>
+                    <button class="play-pause-btn" id="player-play"><i class="fas fa-play"></i></button>
+                    <button class="icon-btn"><i class="fas fa-step-forward"></i></button>
+                    <button class="icon-btn"><i class="fas fa-redo"></i></button>
+                </div>
+                <div class="playback-bar">
+                    <span class="time-current" id="time-current">0:00</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    <span class="time-total" id="time-total">0:00</span>
+                </div>
+            </div>
+
+            <div class="now-playing-right">
+                <button class="icon-btn"><i class="fas fa-microphone"></i></button>
+                <button class="icon-btn"><i class="fas fa-list-ul"></i></button>
+                <button class="icon-btn"><i class="fas fa-desktop"></i></button>
+                <div class="volume-bar">
+                    <button class="icon-btn"><i class="fas fa-volume-up"></i></button>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player" style="display:none;"></audio>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
